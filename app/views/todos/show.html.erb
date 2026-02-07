@@ -1,0 +1,18 @@
+<div class="todo-detail">
+  <h2>Todo詳細</h2>
+  
+  <div class="todo-info">
+    <h3 id="todo_title"><%= @todo.title %></h3>
+    <% if @todo.description.present? %>
+      <p id="todo_description"><%= @todo.description %></p>
+    <% end %>
+    <p class="status" id="todo_status">
+      <%= @todo.completed? ? "✅ 完了" : "⏳ 未完了" %>
+    </p>
+  </div>
+
+  <div class="actions">
+    <%= link_to "編集", edit_todo_path(@todo), class: "edit-link", id: "edit_todo_link" %>
+    <%= link_to "一覧に戻る", todos_path, class: "back-link", id: "back_to_list_link" %>
+  </div>
+</div>

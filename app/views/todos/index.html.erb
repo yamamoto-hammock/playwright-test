@@ -1,0 +1,63 @@
+<div class="todo-form">
+  <h2>新しいTodoを追加</h2>
+  <%= form_with model: @todo, local: true do |form| %>
+    <% if @todo.errors.any? %>
+      <div class="error-messages">
+        <ul>
+          <% @todo.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div class="field">
+      <%= form.label :title, "タイトル" %>
+      <%= form.text_field :title, id: "todo_title" %>
+    </div>
+
+    <div class="field">
+      <%= form.label :description, "説明" %>
+      <%= form.text_area :description, id: "todo_description" %>
+    </div>
+
+    <div class="field">
+      <%= form.check_box :completed, id: "todo_completed" %>
+      <%= form.label :completed, "完了済み" %>
+    </div>
+
+    <div class="actions">
+      <%= form.submit "作成", id: "create_todo_button" %>
+    </div>
+  <% end %>
+</div>
+
+<div class="todo-list">
+  <h2>Todo一覧</h2>
+  <% if @todos.any? %>
+    <ul id="todo_list">
+      <% @todos.each do |todo| %>
+        <li class="todo-item" data-todo-id="<%= todo.id %>" data-completed="<%= todo.completed? %>">
+          <div class="todo-content">
+            <h3><%= link_to todo.title, todo_path(todo), id: "todo_#{todo.id}_title" %></h3>
+            <% if todo.description.present? %>
+              <p><%= todo.description %></p>
+            <% end %>
+            <p class="status" data-completed="<%= todo.completed? %>">
+              <%= todo.completed? ? "✅ 完了" : "⏳ 未完了" %>
+            </p>
+          </div>
+          <div class="todo-actions">
+            <%= link_to "編集", edit_todo_path(todo), class: "edit-link", id: "edit_todo_#{todo.id}" %>
+            <%= button_to "削除", todo_path(todo), 
+                method: :delete, 
+                form: { data: { turbo_confirm: "本当に削除しますか？" } },
+                class: "delete-link", id: "delete_todo_#{todo.id}" %>
+          </div>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p id="no_todos">Todoがありません。新しいTodoを追加してください。</p>
+  <% end %>
+</div>
